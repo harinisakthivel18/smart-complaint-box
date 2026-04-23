@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard-wrapper fade-in">
+  <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 30px;">
+    <h1 class="dashboard-title" style="margin-bottom: 0;">Admin Dashboard</h1>
+    <button onclick="localStorage.removeItem('admin'); window.location.href='login.html'" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 8px 15px; border-radius: 10px; cursor: pointer; transition: 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">Logout <i class="fa-solid fa-right-from-bracket"></i></button>
+  </div>
+
+  <!-- Analytics Section -->
+  <div class="analytics-container">
+    <div class="stat-card">
+      <h3 id="totalCount">0</h3>
+      <p>Total Complaints</p>
+    </div>
+    <div class="stat-card">
+      <h3 id="pendingCount">0</h3>
+      <p>Pending</p>
+    </div>
+    <div class="stat-card">
+      <h3 id="resolvedCount">0</h3>
+      <p>Resolved</p>
+    </div>
+  </div>
+
+  <!-- Chart Section -->
+  <div class="chart-container" style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); padding: 20px; border-radius: 15px; margin-bottom: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.2);">
+      <canvas id="chart" style="max-width:300px; max-height: 300px; margin:0 auto;"></canvas>
+  </div>
+
+  <!-- Filter Section -->
+  <div class="filter-container">
+    <button class="filter-btn active" onclick="window.filterComplaints('all')">All</button>
+    <button class="filter-btn" onclick="window.filterComplaints('pending')">Pending</button>
+    <button class="filter-btn" onclick="window.filterComplaints('resolved')">Resolved</button>
+  </div>
+
+  <div id="complaintsContainer" class="admin-container"></div>
+</div>
+
+<script type="module" src="admin.js"></script>
+</body>
+</html>

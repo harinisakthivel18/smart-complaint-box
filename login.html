@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container fade-in">
+        <div class="logo-container">
+            <i class="fa-solid fa-lock logo-icon"></i>
+            <h1 class="logo-text">Admin Login</h1>
+        </div>
+
+        <div class="glass-card">
+            <div class="input-group">
+                <i class="fa-solid fa-key icon"></i>
+                <input type="password" id="pass" placeholder="Enter admin password (admin123)">
+            </div>
+
+            <button onclick="login()" class="submit-btn">
+                <span>Login</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+    function login(){
+      const p = document.getElementById("pass").value;
+      if(p === "admin123"){
+        localStorage.setItem("admin", "true");
+        window.location.href = "admin.html";
+      } else {
+        alert("Wrong password ❌");
+      }
+    }
+    
+    // Allow pressing Enter to login
+    document.getElementById("pass").addEventListener("keypress", function(event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        login();
+      }
+    });
+    </script>
+</body>
+</html>

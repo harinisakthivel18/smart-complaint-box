@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Complaint Box</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <div id="loginSection" class="screen">
+        <h1 style="color: white; text-align: center; padding: 20px 20px 0 20px; margin-bottom: 10px;">Complaint Box</h1>
+        <div class="content">
+            <div class="card">
+                <div class="title">Login</div>
+                <input type="email" id="email" placeholder="Email">
+                <input type="password" id="password" placeholder="Password">
+                <button class="btn" onclick="window.login()">Login</button>
+                <button class="btn btn-outline" onclick="window.signup()">Create Account</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD SCREEN -->
+    <div id="dashboardSection" class="screen" style="display:none;">
+        <div class="app-header">
+            <h2>Dashboard</h2>
+            <button class="logout-icon" onclick="window.logout()">Logout</button>
+        </div>
+
+        <div class="content">
+            <button id="adminBtn" class="btn" style="background: white; color: #6c63ff; margin-bottom: 20px; display: none;" onclick="window.showAdmin()">
+                👑 Go to Admin Panel
+            </button>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button id="tabForm" class="tab active" onclick="window.showSection('formSection', 'tabForm')">Raise Complaint</button>
+                <button id="tabList" class="tab" onclick="window.showSection('listSection', 'tabList')">My Complaints</button>
+            </div>
+
+            <!-- FORM SECTION -->
+            <div id="formSection">
+                <div class="card">
+                    <div class="title title-left">Submit Complaint</div>
+                    <form id="complaintForm">
+                        <input type="text" id="name" placeholder="Your Name" required>
+                        <select id="category" required>
+                            <option value="" disabled selected>Select Category</option>
+                            <option value="Food">Food</option>
+                            <option value="Cleaning">Cleaning</option>
+                            <option value="Water">Water</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <textarea id="message" placeholder="Describe your complaint..." rows="3" required></textarea>
+                        <button type="submit" class="btn">Submit</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- LIST SECTION -->
+            <div id="listSection" style="display:none;">
+                <!-- User Dashboard Stats -->
+                <div class="stats-grid">
+                    <div class="stat-box" style="grid-column: span 2;">
+                        <h3 id="userTotalCount">0</h3>
+                        <p>Total Complaints</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3 id="userPendingCount" style="color: #e11d48;">0</h3>
+                        <p>Pending</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3 id="userResolvedCount" style="color: #16a34a;">0</h3>
+                        <p>Resolved</p>
+                    </div>
+                </div>
+
+                <!-- Graph / Stats Dashboard -->
+                <div class="chart-card" id="userChartCard" style="display:none; margin-bottom: 20px;">
+                    <h3 style="text-align:center;">Complaints by Category</h3>
+                    <canvas id="userChart" height="200"></canvas>
+                </div>
+
+                <!-- User Search Bar -->
+                <input type="text" id="userSearchBar" class="search-input" placeholder="Search your complaints..." onkeyup="window.searchUserComplaints()">
+
+                <div id="myComplaintsContainer">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN SCREEN -->
+    <div id="adminSection" class="screen" style="display:none;">
+        <div class="app-header">
+            <button class="logout-icon" onclick="window.goBackToDashboard()">Back</button>
+            <h2>Admin Panel</h2>
+            <button class="logout-icon" onclick="window.logout()">Logout</button>
+        </div>
+
+        <div class="content">
+            <!-- Dashboard Stats -->
+            <div class="stats-grid">
+                <div class="stat-box" style="grid-column: span 2;">
+                    <h3 id="totalCount">0</h3>
+                    <p>Total Complaints</p>
+                </div>
+                <div class="stat-box">
+                    <h3 id="pendingCount" style="color: #e11d48;">0</h3>
+                    <p>Pending</p>
+                </div>
+                <div class="stat-box">
+                    <h3 id="resolvedCount" style="color: #16a34a;">0</h3>
+                    <p>Resolved</p>
+                </div>
+            </div>
+
+            <!-- Graph / Stats Dashboard -->
+            <div class="chart-card" style="margin-bottom: 20px;">
+                <h3 style="text-align:center;">Complaints by Category</h3>
+                <canvas id="adminChart" height="200"></canvas>
+            </div>
+
+            <!-- Search Bar -->
+            <input type="text" id="searchBar" class="search-input" placeholder="Search by name or category..." onkeyup="window.searchComplaints()">
+
+            <!-- Filter Buttons -->
+            <div class="filter-tabs">
+                <button class="filter-btn active" onclick="window.filterAdminComplaints('all')">All</button>
+                <button class="filter-btn" onclick="window.filterAdminComplaints('pending')">Pending</button>
+                <button class="filter-btn" onclick="window.filterAdminComplaints('resolved')">Resolved</button>
+            </div>
+
+            <div id="adminComplaintsContainer">
+                <!-- Rendered by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        Complaint submitted successfully ✅
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
